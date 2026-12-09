@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>つむぎごはん 売上・仕入れ記録</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>つむぎごはん 売上・仕入れ記録</h1>
+  </header>
+
+  <main class="container">
+    <!-- 入力フォーム -->
+    <section class="card">
+      <h2 id="form-title">記録を追加</h2>
+      <form id="entry-form" autocomplete="off">
+        <div class="type-switch" role="radiogroup" aria-label="種類">
+          <label><input type="radio" name="type" value="purchase" checked><span>仕入れ</span></label>
+          <label><input type="radio" name="type" value="sales"><span>売上</span></label>
+        </div>
+
+        <div class="field" id="field-date">
+          <label for="input-date">日付</label>
+          <input type="date" id="input-date">
+        </div>
+
+        <div class="field hidden" id="field-month">
+          <label for="input-sales-year">月</label>
+          <div class="inline">
+            <select id="input-sales-year"></select><span>年</span>
+            <select id="input-sales-month"></select><span>月</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="input-amount">金額（円）</label>
+          <input type="text" id="input-amount" inputmode="numeric" placeholder="例：12000">
+        </div>
+
+        <div class="field">
+          <label for="input-memo">メモ（任意）</label>
+          <input type="text" id="input-memo" placeholder="例：〇〇商店">
+        </div>
+
+        <p class="error" id="form-error" role="alert"></p>
+
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="submit-btn">追加する</button>
+          <button type="button" class="btn hidden" id="cancel-edit-btn">編集をやめる</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 表示タブ -->
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="current" aria-selected="true">今月の情報</button>
+        <button class="tab" role="tab" data-tab="history" aria-selected="false">これまでの情報</button>
+      </div>
+
+      <!-- 今月 -->
+      <div class="tab-panel" id="panel-current">
+        <p class="period-label" id="current-label"></p>
+        <div class="summary" id="current-summary"></div>
+        <h3>今月の記録</h3>
+        <div id="current-list"></div>
+      </div>
+
+      <!-- これまで -->
+      <div class="tab-panel hidden" id="panel-history">
+        <div class="mode-switch">
+          <button class="chip active" data-mode="ym">年・月で見る</button>
+          <button class="chip" data-mode="range">期間で見る</button>
+        </div>
+
+        <div class="filter" id="filter-ym">
+          <select id="filter-year"></select>
+          <select id="filter-month"></select>
+        </div>
+
+        <div class="filter hidden" id="filter-range">
+          <div class="inline">
+            <select id="range-from-year"></select><span>年</span>
+            <select id="range-from-month"></select><span>月</span>
+          </div>
+          <span class="tilde">〜</span>
+          <div class="inline">
+            <select id="range-to-year"></select><span>年</span>
+            <select id="range-to-month"></select><span>月</span>
+          </div>
+        </div>
+
+        <p class="period-label" id="history-label"></p>
+        <div class="summary" id="history-summary"></div>
+        <div id="history-table"></div>
+
+        <div id="chart-wrap" class="hidden">
+          <h3>月別グラフ</h3>
+          <div class="legend">
+            <span><i class="swatch sales"></i>売上</span>
+            <span><i class="swatch purchase"></i>仕入れ</span>
+          </div>
+          <div class="chart-row"><div id="chart-axis"></div><div class="chart-scroll"><div id="chart"></div></div></div>
+        </div>
+
+        <details class="detail-list">
+          <summary>この期間の記録を見る</summary>
+          <div id="history-list"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 保存 -->
+    <section class="card">
+      <h2>Excelで保存</h2>
+      <p class="note">入力したデータはこのブラウザの中だけに保存されます（スマホとパソコンでは共有されません）。定期的にExcelで保存しておくとバックアップになります。</p>
+      <button type="button" class="btn primary" id="export-btn">Excelファイルをダウンロード</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

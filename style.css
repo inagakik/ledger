@@ -1,0 +1,203 @@
+:root {
+  --bg: #f7f4ee;
+  --card: #ffffff;
+  --text: #2f2a25;
+  --muted: #7a7168;
+  --line: #e6dfd4;
+  --accent: #c0703a;
+  --sales: #2f7d6d;
+  --purchase: #d08a3b;
+  --minus: #b8423a;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.6;
+}
+
+.app-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 16px;
+}
+.app-header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px 12px 40px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+}
+.card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+h3 { font-size: .95rem; margin: 20px 0 8px; }
+
+.hidden { display: none !important; }
+
+/* フォーム */
+.type-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.type-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.type-switch span {
+  display: block;
+  text-align: center;
+  padding: 10px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--muted);
+}
+.type-switch input[value="purchase"]:checked + span { border-color: var(--purchase); background: #fbf1e5; color: var(--purchase); }
+.type-switch input[value="sales"]:checked + span { border-color: var(--sales); background: #e8f3f0; color: var(--sales); }
+.type-switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.field { margin-bottom: 12px; }
+.field > label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+
+input[type="text"], input[type="date"], select {
+  font: inherit;
+  font-size: 16px; /* iOSのズーム防止 */
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+.field input[type="text"], .field input[type="date"] { width: 100%; }
+
+.inline { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.error { color: var(--minus); font-size: .9rem; min-height: 1.2em; margin: 4px 0 8px; }
+
+.form-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.btn {
+  font: inherit;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.btn.small { padding: 4px 10px; font-size: .85rem; }
+.btn.danger { color: var(--minus); }
+
+/* タブ */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px solid var(--line); margin: -4px -4px 14px; }
+.tab {
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 700;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.mode-switch { display: flex; gap: 8px; margin-bottom: 10px; }
+.chip {
+  font: inherit;
+  font-size: .9rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+}
+.chip.active { background: var(--text); border-color: var(--text); color: #fff; }
+
+.filter { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.tilde { color: var(--muted); }
+
+.period-label { color: var(--muted); font-size: .9rem; margin: 6px 0 8px; }
+
+/* 集計 */
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { border-radius: 10px; padding: 8px; min-width: 0; background: #faf8f4; border: 1px solid var(--line); }
+.stat .label { font-size: .8rem; color: var(--muted); }
+.stat .value { font-size: clamp(.9rem, 4vw, 1.15rem); font-weight: 700; white-space: nowrap; }
+.stat.sales .value { color: var(--sales); }
+.stat.purchase .value { color: var(--purchase); }
+.stat .value.minus { color: var(--minus); }
+
+/* 表 */
+.table-wrap { overflow-x: auto; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+tfoot td { font-weight: 700; border-top: 2px solid var(--line); }
+td.minus { color: var(--minus); }
+
+/* 記録リスト */
+.entry-list { list-style: none; margin: 0; padding: 0; }
+.entry {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.badge { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+.badge.sales { background: var(--sales); }
+.badge.purchase { background: var(--purchase); }
+.entry .when { font-size: .9rem; }
+.entry .memo { font-size: .8rem; color: var(--muted); display: block; }
+.entry .amount { font-weight: 700; text-align: right; }
+.entry .actions { grid-column: 1 / -1; display: flex; gap: 6px; justify-content: flex-end; }
+.empty { color: var(--muted); font-size: .9rem; padding: 8px 0; }
+
+.detail-list { margin-top: 18px; }
+.detail-list summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+
+/* グラフ */
+.legend { display: flex; gap: 14px; font-size: .85rem; color: var(--muted); margin-bottom: 4px; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.swatch.sales { background: var(--sales); }
+.swatch.purchase { background: var(--purchase); }
+.chart-row { display: flex; }
+#chart-axis { flex: none; }
+.chart-scroll { overflow-x: auto; flex: 1; min-width: 0; }
+#chart-axis .grid { stroke: var(--line); }
+#chart-axis .axis-text { fill: var(--muted); font-size: 11px; }
+#chart svg { display: block; }
+#chart .bar-sales { fill: var(--sales); }
+#chart .bar-purchase { fill: var(--purchase); }
+#chart .grid { stroke: var(--line); }
+#chart .axis-text { fill: var(--muted); font-size: 11px; }
+
+.note { font-size: .88rem; color: var(--muted); margin-top: 0; }
+
+@media (max-width: 420px) {
+  table { font-size: .82rem; }
+  th, td { padding: 7px 3px; }
+  .stat .label { font-size: .72rem; }
+}
+
+@media (min-width: 600px) {
+  .entry { grid-template-columns: auto 1fr auto auto; }
+  .entry .actions { grid-column: auto; }
+}
