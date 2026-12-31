@@ -1,12 +1,12 @@
 :root {
-  --bg: #f7f4ee;
+  --bg: #eef3f9;
   --card: #ffffff;
-  --text: #2f2a25;
-  --muted: #7a7168;
-  --line: #e6dfd4;
-  --accent: #c0703a;
-  --sales: #2f7d6d;
-  --purchase: #d08a3b;
+  --text: #1f2a3a;
+  --muted: #5f6f85;
+  --line: #d9e3ef;
+  --accent: #1e5aa8;
+  --sales: #1e5aa8;
+  --purchase: #5fa8e0;
   --minus: #b8423a;
   --radius: 12px;
 }
@@ -22,10 +22,14 @@ body {
 }
 
 .app-header {
-  background: var(--accent);
+  background: linear-gradient(135deg, #1e5aa8, #2f7fbf);
   color: #fff;
-  padding: 14px 16px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
+.app-header .logo { display: block; height: 42px; width: auto; flex: none; }
 .app-header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
 
 .container {
@@ -64,8 +68,8 @@ h3 { font-size: .95rem; margin: 20px 0 8px; }
   font-weight: 700;
   color: var(--muted);
 }
-.type-switch input[value="purchase"]:checked + span { border-color: var(--purchase); background: #fbf1e5; color: var(--purchase); }
-.type-switch input[value="sales"]:checked + span { border-color: var(--sales); background: #e8f3f0; color: var(--sales); }
+.type-switch input[value="purchase"]:checked + span { border-color: var(--purchase); background: #eaf4fc; color: #2f7fbf; }
+.type-switch input[value="sales"]:checked + span { border-color: var(--sales); background: #e6eef8; color: var(--sales); }
 .type-switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .field { margin-bottom: 12px; }
@@ -135,11 +139,11 @@ input[type="text"], input[type="date"], select {
 
 /* 集計 */
 .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.stat { border-radius: 10px; padding: 8px; min-width: 0; background: #faf8f4; border: 1px solid var(--line); }
+.stat { border-radius: 10px; padding: 8px; min-width: 0; background: #f5f8fc; border: 1px solid var(--line); }
 .stat .label { font-size: .8rem; color: var(--muted); }
 .stat .value { font-size: clamp(.9rem, 4vw, 1.15rem); font-weight: 700; white-space: nowrap; }
 .stat.sales .value { color: var(--sales); }
-.stat.purchase .value { color: var(--purchase); }
+.stat.purchase .value { color: #2f7fbf; }
 .stat .value.minus { color: var(--minus); }
 
 /* 表 */
@@ -163,7 +167,7 @@ td.minus { color: var(--minus); }
 }
 .badge { font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
 .badge.sales { background: var(--sales); }
-.badge.purchase { background: var(--purchase); }
+.badge.purchase { background: #2f7fbf; }
 .entry .when { font-size: .9rem; }
 .entry .memo { font-size: .8rem; color: var(--muted); display: block; }
 .entry .amount { font-weight: 700; text-align: right; }
